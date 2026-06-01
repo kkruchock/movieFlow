@@ -12,12 +12,26 @@ object SearchRoute {
 fun NavGraphBuilder.searchScreen(
     viewModelFactory: SearchViewModelFactory,
     onMovieClick: (Int) -> Unit,
-    onBack: () -> Unit
+    onBack: (() -> Unit)? = null
 ) {
     composable(SearchRoute.ROUTE) {
         SearchScreen(
             viewModelFactory = viewModelFactory,
             onMovieClick = onMovieClick,
+            onBack = onBack
+        )
+    }
+}
+
+fun NavGraphBuilder.searchPickScreen(
+    viewModelFactory: SearchViewModelFactory,
+    onMoviePicked: (Int) -> Unit,
+    onBack: () -> Unit
+) {
+    composable("search_pick") {
+        SearchScreen(
+            viewModelFactory = viewModelFactory,
+            onMovieClick = onMoviePicked,
             onBack = onBack
         )
     }
